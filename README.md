@@ -41,7 +41,59 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+void validateDate() {
+    int dd, mm, yy;
+    int maxDays = 0;
+    int isLeap = 0;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    if (yy < 1900 || yy > 9999) {
+        printf("Year is not valid\n");
+        return;
+    }
+
+    if (mm < 1 || mm > 12) {
+        printf("Month is not valid\n");
+        return;
+    }
+
+    if ((yy % 4 == 0 && yy % 100 != 0) || (yy % 400 == 0)) {
+        isLeap = 1;
+    }
+
+    if (mm == 1 || mm == 3 || mm == 5 || mm == 7 || mm == 8 || mm == 10 || mm == 12) {
+        maxDays = 31;
+    } else if (mm == 4 || mm == 6 || mm == 9 || mm == 11) {
+        maxDays = 30;
+    } else if (mm == 2) {
+        if (dd >= 1 && dd <= 28) {
+            maxDays = dd;
+        } else if (dd == 29 && isLeap) {
+            maxDays = 29;
+        } else {
+            printf("Date is invalid.\n");
+            return;
+        }
+    }
+
+    if (dd >= 1 && dd <= maxDays) {
+        printf("Date is valid.\n");
+    } else {
+        printf("Date is invalid.\n");
+    }
+}
+
+int main() {
+    validateDate();
+    return 0;
+}
 # Output:
+<img width="738" height="237" alt="image" src="https://github.com/user-attachments/assets/1b67d9c3-dbac-4cf2-94e7-86e3fecb47bf" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +141,42 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+int max(int a, int b) {
+    if (a > b) {
+        return a;
+    } else {
+        return b;
+    }
+}
+
+int min(int a, int b) {
+    if (a > b) {
+        return b;
+    } else {
+        return a;
+    }
+}
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum = %d\n", maximum);
+    printf("Minimum = %d\n", minimum);
+
+    return 0;
+}
 # Output:
+<img width="618" height="237" alt="image" src="https://github.com/user-attachments/assets/f8df30bb-a746-4d86-bd88-7a32c1ac4f50" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +224,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+float celtof();
+float ftocel();
+
+int main() {
+    float fahrenheit, cel;
+
+    fahrenheit = celtof();
+    printf("Temperature in Fahrenheit: %.2f\n", fahrenheit);
+
+    cel = ftocel();
+    printf("Temperature in Celsius: %.2f\n", cel);
+
+    return 0;
+}
+
+float celtof() {
+    float C, F;
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+    F = (C * 9 / 5) + 32;
+    return F;
+}
+
+float ftocel() {
+    float f, celsius;
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+    celsius = (f - 32) * 5 / 9;
+    return celsius;
+}
 # Output:
+<img width="1277" height="207" alt="image" src="https://github.com/user-attachments/assets/cd990e80-1e8c-4320-9bb6-526d2c94aef9" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +306,65 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C]) {
+    int i, k = 0, l = 0;
+
+    while (k < m && l < n) {
+        /* Print the top row from left to right */
+        for (i = l; i < n; i++) {
+            printf("%d ", a[k][i]);
+        }
+        k++;
+
+        /* Print the last column from top to bottom */
+        for (i = k; i < m; i++) {
+            printf("%d ", a[i][n - 1]);
+        }
+        n--;
+
+        /* If k < m, print the bottom row from right to left */
+        if (k < m) {
+            for (i = n - 1; i >= l; i--) {
+                printf("%d ", a[m - 1][i]);
+            }
+            m--;
+        }
+
+        /* If l < n, print the first column from bottom to top */
+        if (l < n) {
+            for (i = m - 1; i >= k; i--) {
+                printf("%d ", a[i][l]);
+            }
+            l++;
+        }
+    }
+    printf("\n");
+}
+
+int main() {
+    int a[R][C];
+    int i, j;
+
+    printf("Enter the elements of the 4x4 matrix:\n");
+    for (i = 0; i < R; i++) {
+        for (j = 0; j < C; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("Spiral order of the matrix:\n");
+    spiralPrint(R, C, a);
+
+    return 0;
+}
 # Output:
+<img width="702" height="270" alt="image" src="https://github.com/user-attachments/assets/d4e35cc4-c856-4d3d-ae0e-984b518c3f6c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +399,47 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = strlen(str);
+    int i;
+
+    if (len == 0) {
+        return;
+    }
+
+    str[0] = toupper((unsigned char)str[0]);
+
+    for (i = 1; i <= len - 2; i++) {
+        if (str[i] == ' ') {
+            str[i - 1] = toupper((unsigned char)str[i - 1]);
+            str[i + 1] = toupper((unsigned char)str[i + 1]);
+        }
+    }
+
+    if (len > 1) {
+        str[len - 1] = toupper((unsigned char)str[len - 1]);
+    }
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", str);
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
 # Output:
+<img width="1010" height="166" alt="image" src="https://github.com/user-attachments/assets/cff80e1e-4416-444b-a1ec-050effa68811" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
